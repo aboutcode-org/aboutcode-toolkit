@@ -40,6 +40,53 @@ associated licenses. The current AboutCode Toolkit subcommands are:
 -   **transform**: A command to transform an input CSV/JSON/XLSX by applying
     renaming and/or filtering and then output to a new CSV/JSON/XLSX file.
 
+Choose a workflow
+=================
+
+The commands can be grouped by the type of input they use.
+
+Attribution and redistributable source
+--------------------------------------
+
+Use the following commands when your goal is attribution or redistribution:
+
+- **attrib** generates attribution documents from ABOUT files, JSON, CSV, or XLSX.
+- **collect_redist_src** copies redistributable source files flagged by ABOUT files
+  or a software inventory.
+- **gen_license** downloads the license texts named by a license expression.
+- **transform** converts and validates a CSV, JSON, or XLSX inventory before using
+  it in another workflow.
+
+The **transform** command uses an optional YAML configuration. This file can rename
+fields, require fields, keep selected fields, or exclude fields:
+
+.. code-block:: yaml
+
+    field_renamings:
+        about_resource: "Directory / Filename"
+        name: "Component"
+    required_fields:
+        - name
+        - version
+    field_filters:
+        - name
+        - version
+        - license_expression
+    exclude_fields:
+        - temporary_field
+
+Run ``about transform --help-format`` for the complete format description and examples.
+See :ref:`reference` for command options and more examples.
+
+ABOUT file management
+---------------------
+
+Use the following commands when your input or output is based on ABOUT files:
+
+- **check** validates ABOUT files.
+- **gen** creates ABOUT files from a software inventory.
+- **inventory** collects component information from ABOUT files into a CSV, JSON, or XLSX report.
+
 Additional AboutCode Toolkit information is available at:
 
 - See :ref:`specification` for an overview and a link to the ABOUT File specification.
